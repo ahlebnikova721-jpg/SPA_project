@@ -1,0 +1,490 @@
+﻿<Window x:Class="SPA_project.View.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:SPA_project.ViewModel"
+        xmlns:local="clr-namespace:SPA_project.View"
+        mc:Ignorable="d"
+        Title="XLEBNIKOVA ESTETICA - SPA Салон" Height="800" Width="1400"
+        WindowStartupLocation="CenterScreen" Background="#FDFBF7">
+
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="CreamBg" Color="#FFF3E0"/>
+        <SolidColorBrush x:Key="Bordeaux" Color="#C25A28"/>
+        <SolidColorBrush x:Key="DustyRose" Color="#E6B88A"/>
+        <SolidColorBrush x:Key="OliveGreen" Color="#8C5C36"/>
+        <SolidColorBrush x:Key="DeepPlum" Color="#3E1A10"/>
+        <SolidColorBrush x:Key="TextDark" Color="#2B1A13"/>
+
+        <!-- Регистрация конвертера для корзины -->
+        <local:CartCountConverter x:Key="CartCountConverter"/>
+
+        <!-- Стили текста -->
+        <Style x:Key="Heading" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Georgia"/>
+            <Setter Property="Foreground" Value="{DynamicResource DeepPlum}"/>
+        </Style>
+        <Style x:Key="BodyText" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextDark}"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="24"/>
+        </Style>
+
+        <Style x:Key="PillButton" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource Bordeaux}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="25,12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="25" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource DeepPlum}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="TopMenuBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextDark}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="{DynamicResource Bordeaux}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ================= ВЕРХНЕЕ МЕНЮ ================= -->
+        <Border Grid.Row="0" Background="{DynamicResource CreamBg}" Padding="30,20" Panel.ZIndex="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="XLEBNIKOVA" FontSize="22" FontFamily="Georgia" FontWeight="Bold" Foreground="{DynamicResource DeepPlum}" />
+                    <TextBlock Text="— ESTÉTICA —" FontSize="12" Foreground="{DynamicResource Bordeaux}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Button Content="О НАС" Style="{StaticResource TopMenuBtn}" Command="{Binding ScrollToSectionCommand}" CommandParameter="AboutSection"/>
+                    <Button Content="УСЛУГИ" Style="{StaticResource TopMenuBtn}" Command="{Binding ScrollToSectionCommand}" CommandParameter="ServicesSection"/>
+                    <Button Content="КОСМЕТИКА" Style="{StaticResource TopMenuBtn}" Command="{Binding ScrollToSectionCommand}" CommandParameter="ProductsSection"/>
+                    <Button Content="МАСТЕРА" Style="{StaticResource TopMenuBtn}" Command="{Binding ScrollToSectionCommand}" CommandParameter="MastersSection"/>
+                    <Button Content="ОТЗЫВЫ" Style="{StaticResource TopMenuBtn}" Command="{Binding ScrollToSectionCommand}" CommandParameter="ReviewsSection"/>
+                    <Button Content="КАРТА" Style="{StaticResource TopMenuBtn}" Command="{Binding ScrollToSectionCommand}" CommandParameter="MapSection"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                  
+
+                    <Button Content="🛒 Корзина" Command="{Binding ToggleCartCommand}" 
+                            Background="Transparent" Foreground="{DynamicResource DeepPlum}" 
+                            FontSize="15" FontWeight="SemiBold" BorderThickness="0" 
+                            Cursor="Hand" Margin="0,0,20,0" VerticalAlignment="Center"/>
+
+                    <Button Content="Войти" Command="{Binding OpenLoginCommand}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource PillButton}">
+                                <Setter Property="Visibility" Value="Visible"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsUserLoggedIn}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <Button Content="Выйти" Command="{Binding LogoutCommand}" Background="Transparent" Foreground="#7A1F2B" BorderThickness="0" Margin="10,0,20,0" Cursor="Hand" FontWeight="SemiBold">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsUserLoggedIn}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Button Content="⚙ Панель управления" Command="{Binding OpenAdminPanelCommand}" 
+                            Margin="0,0,20,0" Background="{DynamicResource DeepPlum}" Foreground="White" 
+                            FontWeight="SemiBold" BorderThickness="0" Cursor="Hand" Padding="15,10">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsAdmin}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+
+                    <Button Content="📅 Мое расписание" Command="{Binding OpenScheduleCommand}" 
+                            Margin="10,0,0,0" >
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource PillButton}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsMaster}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <Button Content="{Binding UserFullName}" Command="{Binding OpenProfileCommand}" Cursor="">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource PillButton}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsUserLoggedIn}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ================= КОНТЕНТ ================= -->
+        <ScrollViewer Grid.Row="1" x:Name="MainScrollViewer" VerticalScrollBarVisibility="Auto"
+                      local:ScrollHelper.ScrollRequest="{Binding ScrollToSection}">
+            <StackPanel>
+    
+                <Border Height="600" ClipToBounds="True">
+                    <Grid>
+                        <Rectangle Fill="{DynamicResource DustyRose}" />
+                        <Grid Margin="80,0,80,0">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" MaxWidth="600">
+                                <TextBlock Text="ПРОСТРАНСТВО ТИШИНЫ И КРАСОТЫ" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource Bordeaux}" Margin="0,0,0,20"/>
+                                <TextBlock Text="СТУДИЯ&#x0a;ЭСТЕТИКИ&#x0a;И СПА" Style="{StaticResource Heading}" FontSize="72" LineHeight="80" Margin="0,0,0,25"/>
+                                <TextBlock Text="Восстановите баланс тела и разума с нашими премиальными ритуалами ухода." Style="{StaticResource BodyText}" FontSize="18" Margin="0,0,0,40"/>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- О НАС -->
+                <Grid Margin="80,80" x:Name="AboutSection">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" CornerRadius="20" Margin="0,0,40,0" ClipToBounds="True">
+                        <Image Stretch="UniformToFill" 
+       Source="pack://siteoforigin:,,,/Images/pic14.jpg"
+       d:IsHidden="True"/>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="О НАС" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource Bordeaux}" Margin="0,0,0,15"/>
+                        <TextBlock Text="Место, где забота&#x0a;становится искусством" Style="{StaticResource Heading}" FontSize="42" LineHeight="50" Margin="0,0,0,20"/>
+                        <TextBlock Text="Мы создали пространство, в котором каждая деталь направлена на ваше расслабление. Наши мастера — настоящие художники своего дела, способные вернуть телу легкость, а мыслям — спокойствие." Style="{StaticResource BodyText}" Margin="0,0,0,20"/>
+                        <TextBlock Text="Натуральная косметика, авторские программы массажа и индивидуальный подход к каждому гостю — вот наши главные принципы." Style="{StaticResource BodyText}"/>
+                    </StackPanel>
+                </Grid>
+                <!-- УСЛУГИ -->
+                <Border Background="#F3EDE4" Padding="80,80" x:Name="ServicesSection">
+                    <StackPanel>
+                        <TextBlock Text="НАШИ УСЛУГИ" Style="{StaticResource Heading}" FontSize="48" Margin="0,0,0,40" HorizontalAlignment="Center"/>
+                        <ItemsControl ItemsSource="{Binding ServicesList}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel HorizontalAlignment="Center"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Width="350" Margin="10,10,10,20" CornerRadius="15" Background="White" BorderBrush="#E0E0E0" BorderThickness="1">
+                                        <StackPanel>
+                                            <Border Height="300" CornerRadius="15,15,0,0" Background="{DynamicResource DustyRose}">
+                                                <Image Source="{Binding ImageSource}" Stretch="UniformToFill"/>
+                                            </Border>
+                                            <StackPanel Margin="20">
+                                                <TextBlock Text="{Binding Name}" FontSize="22" FontFamily="Georgia" Foreground="{DynamicResource DeepPlum}" FontWeight="Bold"/>
+                                                <TextBlock Text="{Binding Description}" Style="{StaticResource BodyText}" Margin="0,10,0,15" MaxHeight="60" TextTrimming="CharacterEllipsis"/>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Grid.Column="0" Text="{Binding Duration, StringFormat='{}{0} мин'}" Foreground="#888" VerticalAlignment="Center"/>
+                                                    <TextBlock Grid.Column="1" Text="{Binding Price, StringFormat='{}{0:N0} ₽'}" FontSize="22" Foreground="{DynamicResource Bordeaux}" FontWeight="Bold"/>
+                                                </Grid>
+                                                <Button Content="Записаться" Margin="0,20,0,0" Style="{StaticResource PillButton}" 
+                                                        Command="{Binding DataContext.BookServiceCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- ТОВАРЫ -->
+                <Border Padding="80,80" x:Name="ProductsSection">
+                    <StackPanel>
+                        <TextBlock Text="КОСМЕТИКА И ТОВАРЫ" Style="{StaticResource Heading}" FontSize="48" Margin="0,0,0,40" HorizontalAlignment="Center"/>
+                        <ItemsControl ItemsSource="{Binding ProductsList}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel HorizontalAlignment="Center"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Width="280" Margin="10,10,10,20" CornerRadius="15" Background="White" BorderBrush="#E0E0E0" BorderThickness="1">
+                                        <StackPanel>
+                                            <Border Height="300" CornerRadius="15,15,0,0" Background="{DynamicResource OliveGreen}">
+                                                <Image Source="{Binding ImageSource}" Stretch="UniformToFill"/>
+                                            </Border>
+                                            <StackPanel Margin="20">
+                                                <TextBlock Text="{Binding Brand}" FontSize="12" Foreground="{DynamicResource Bordeaux}" FontWeight="Bold" Margin="0,0,0,5"/>
+                                                <TextBlock Text="{Binding Name}" FontSize="18" FontFamily="Georgia" Foreground="{DynamicResource DeepPlum}" FontWeight="Bold"/>
+                                                <TextBlock Text="{Binding Price, StringFormat='{}{0:N0} ₽'}" FontSize="20" Foreground="{DynamicResource Bordeaux}" FontWeight="Bold" Margin="0,15,0,10"/>
+
+                                                <Button Content="{Binding ButtonText}" Margin="0,15,0,0" Style="{StaticResource PillButton}" 
+                                                    Command="{Binding DataContext.AddToCartCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}"/>
+
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- МАСТЕРА -->
+                <Border Background="#F3EDE4" Padding="80,80" x:Name="MastersSection">
+                    <StackPanel>
+                        <TextBlock Text="НАШИ МАСТЕРА" Style="{StaticResource Heading}" FontSize="48" Margin="0,0,0,40" HorizontalAlignment="Center"/>
+                        <ItemsControl ItemsSource="{Binding MastersList}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel HorizontalAlignment="Center"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Width="200" Margin="10,10,10,20" CornerRadius="15" Background="{DynamicResource DeepPlum}" ClipToBounds="True">
+                                        <StackPanel>
+                                          
+                                            <StackPanel Margin="25,25,25,15">
+                                                <TextBlock Text="{Binding Specialization}" FontSize="12" Foreground="{DynamicResource DustyRose}" FontWeight="Bold" Margin="0,0,0,5"/>
+                                                <TextBlock Text="{Binding FullName}" FontSize="22" FontFamily="Georgia" Foreground="White" FontWeight="Bold" Margin="0,0,0,10"/>
+                                                <TextBlock Text="{Binding Bio}" FontSize="14" Foreground="#D0D0D0" TextWrapping="Wrap" MaxHeight="60" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            
+                                            <Border Height="250" Margin="0,0,0,15" ClipToBounds="True">
+                                                <Image Source="{Binding ImageSource}" Stretch="UniformToFill"/>
+                                            </Border>
+
+                                            <StackPanel Margin="25,0,25,25">
+                                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                                    <TextBlock Text="Стаж: " Foreground="#A0A0A0"/>
+                                                    <TextBlock Text="{Binding Experience, StringFormat='{}{0} лет'}" Foreground="White" FontWeight="Bold"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                                    <TextBlock Text="Рейтинг: " Foreground="#A0A0A0"/>
+                                                    <TextBlock Text="{Binding Rating, StringFormat='{}{0:0.0} ★'}" Foreground="#F1C40F" FontWeight="Bold"/>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+
+                <!-- ОТЗЫВЫ -->
+                <Border Background="{DynamicResource CreamBg}" Padding="80,80" x:Name="ReviewsSection">
+                    <StackPanel>
+                        <TextBlock Text="ОТЗЫВЫ НАШИХ КЛИЕНТОВ" Style="{StaticResource Heading}" FontSize="48" Margin="0,0,0,40" HorizontalAlignment="Center"/>
+                        <ItemsControl ItemsSource="{Binding ReviewsList}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel HorizontalAlignment="Center"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Width="350" Margin="10" Padding="25" CornerRadius="15" Background="White" BorderBrush="#E0E0E0" BorderThickness="1">
+                                        <StackPanel>
+                                            
+                                            <TextBlock Text="{Binding ClientName}" FontWeight="Bold" FontSize="18" Foreground="{DynamicResource DeepPlum}" Margin="0,0,0,5"/>
+
+                                            <TextBlock FontSize="16" Foreground="#F1C40F" Margin="0,0,0,10">
+                        <Run Text="★★★★★" />
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding Comment}" FontSize="15" FontStyle="Italic" Foreground="#2B2B2B" TextWrapping="Wrap" Margin="0,0,0,15"/>
+
+                                            <TextBlock Text="{Binding CreateAt, StringFormat='Дата: {0}'}" FontSize="12" Foreground="#888"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- МЫ НА КАРТЕ -->
+                <Grid x:Name="MapSection" Background="{DynamicResource CreamBg}" Margin="80,0,80,80">
+                    <StackPanel>
+                        <TextBlock Text="МЫ НА КАРТЕ" Style="{StaticResource Heading}" FontSize="48" Margin="0,0,0,30" HorizontalAlignment="Center"/>
+
+                        <Border CornerRadius="20" ClipToBounds="True" Height="450" BorderBrush="#E0E0E0" BorderThickness="1" Background="White">
+                            <Grid>
+                                <Image Source="https://static-maps.yandex.ru/1.x/?ll=82.874739,55.047023&amp;z=12&amp;l=map&amp;size=650,450" Stretch="UniformToFill"/>
+
+                                <Button Content="Открыть в Яндекс.Картах"
+                                    HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="20"
+                                    Style="{StaticResource PillButton}" Padding="25,12" FontSize="14"
+                                    Command="{Binding OpenMapCommand}"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="Свяжитесмь с нами: +7 (938) 543-18-61" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextDark}" VerticalAlignment="Center" Margin="0,0,20,6"/>
+                <TextBlock Text="B поддержку обращаться по адресу: Xlebnikova_SPA@mail.ru" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextDark}" VerticalAlignment="Center" Margin="0,0,20,20"/>
+                <TextBlock Text="Напишите свой отзыв в 2Гис, он поможет продвижению нашего салона" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextDark}" VerticalAlignment="Center" Margin="0,0,20,6"/>
+                <!-- низ для эстик😻 -->
+                <Border Background="{DynamicResource DeepPlum}">
+                    <TextBlock Text="© 2026 XLEBNIKOVA ESTETICA. Все права защищены." Foreground="White" HorizontalAlignment="Center" Margin="20"/>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ================= ПАНЕЛЬ КОРЗИНЫ ================= -->
+        <Border Width="400" HorizontalAlignment="Right" Background="White" 
+                BorderBrush="#E0E0E0" BorderThickness="1,0,0,0" 
+                Panel.ZIndex="100">
+            <Border.Effect>
+                <DropShadowEffect Color="Black" Opacity="0.2" BlurRadius="20" ShadowDepth="-5" Direction="180"/>
+            </Border.Effect>
+
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsCartOpen}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <Border Grid.Row="0" Background="{DynamicResource CreamBg}" Padding="20">
+                    <Grid>
+                        <TextBlock Text="ВАША КОРЗИНА" FontSize="20" FontFamily="Georgia" Foreground="{DynamicResource DeepPlum}" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <Button Content="✖" Command="{Binding ToggleCartCommand}" HorizontalAlignment="Right" Background="Transparent" BorderThickness="0" FontSize="18" Cursor="Hand"/>
+                    </Grid>
+                </Border>
+
+                <!-- Список товаров в корзине -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="20">
+                    <ItemsControl ItemsSource="{Binding CartItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="#EEEEEE" BorderThickness="0,0,0,1" Padding="0,0,0,15" Margin="0,0,0,15">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Информация о товаре -->
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding Product.Name}" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource TextDark}" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding Product.Price, StringFormat='{}{0:N0} ₽'}" Foreground="#888" Margin="0,5,0,0"/>
+                                            <TextBlock Text="{Binding Quantity, StringFormat='Кол-во: {0}'}" Foreground="#888" Margin="0,5,0,0"/>
+                                        </StackPanel>
+
+                                        <!-- Кнопка удаления и цена -->
+                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                            <Button Content="✖" Command="{Binding DataContext.RemoveFromCartCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" 
+                                                    HorizontalAlignment="Right" Background="Transparent" Foreground="#E74C3C" BorderThickness="0" Cursor="Hand" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                                            <TextBlock Text="{Binding TotalPrice, StringFormat='{}{0:N0} ₽'}" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource Bordeaux}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Итоговая сумма и кнопка оформления -->
+                <Border Grid.Row="2" Padding="20" Background="#F9F9F9" BorderBrush="#EEEEEE" BorderThickness="0,1,0,0">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,15">
+                            <TextBlock Text="ИТОГО:" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextDark}"/>
+                            <TextBlock Text="{Binding CartTotal, StringFormat='{}{0:N0} ₽'}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Bordeaux}" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <Button Content="Оформить заказ" Command="{Binding CheckoutCommand}" Style="{StaticResource PillButton}" Height="45" HorizontalAlignment="Stretch"/>
+                       
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
